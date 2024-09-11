@@ -4,8 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e18a5d81-bb8e-4d60-ab3d-856b12f71936" name="Changes" comment="">
+    <list default="true" id="e18a5d81-bb8e-4d60-ab3d-856b12f71936" name="Changes" comment="HeatCalculator 24.09.11">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/iet_gibb/heatcalculator/model/LiterTank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/iet_gibb/heatcalculator/model/LiterTank.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/iet_gibb/heatcalculator/model/QuadratischTank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/iet_gibb/heatcalculator/model/QuadratischTank.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ch/iet_gibb/heatcalculator/model/ZylindrischTank.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ch/iet_gibb/heatcalculator/model/ZylindrischTank.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,8 +81,17 @@
       <workItem from="1725516082344" duration="6858000" />
       <workItem from="1725869867581" duration="6174000" />
       <workItem from="1726074652117" duration="2624000" />
-      <workItem from="1726077317048" duration="761000" />
+      <workItem from="1726077317048" duration="3671000" />
     </task>
+    <task id="LOCAL-00001" summary="HeatCalculator 24.09.11">
+      <option name="closed" value="true" />
+      <created>1726078480135</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1726078480135</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -95,5 +107,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="HeatCalculator 24.09.11" />
+    <option name="LAST_COMMIT_MESSAGE" value="HeatCalculator 24.09.11" />
   </component>
 </project>
