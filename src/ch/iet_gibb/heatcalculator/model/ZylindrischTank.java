@@ -4,15 +4,25 @@ package ch.iet_gibb.heatcalculator.model;
 
 /**
  * Repräsentiert einen zylindrischen Tank für die Speicherung von Wasser.
- * Diese Klasse enthält Attribute zur Beschreibung des Tanks sowie grundlegende Methoden zur Berechnung und Handhabung seiner Eigenschaften.
+ * Diese Klasse enthält Attribute zur Beschreibung des Tanks sowie Methoden zur Verwaltung und Berechnung seiner Eigenschaften.
  *
- * @author Ahmed Jakubovic
+ * <p>Ein zylindrischer Tank speichert Wasser auf Basis seiner Höhe und seines Durchmessers, und seine
+ * gespeicherte Energie wird durch die Temperatur und das Volumen bestimmt.</p>
+ *
+ * <p>Beispiel für die Berechnung des Fassungsvermögens:</p>
+ * <pre>
+ * {@code
+ * Zylindrisch_Tank tank = new Zylindrisch_Tank("ZylindrischerTank1", 2000, 1000, 60, 10);
+ * double volumen = tank.getFassungsvermoegen(); // Berechnet das Volumen in Litern
+ * }
+ * </pre>
+ *
+ * @author Nils Herrmann
  * @version 1.0.0
  * @since 30.08.2024
  */
 public class ZylindrischTank {
 
-    // Attribute
     protected String name;
     protected int hoehe;
     protected int durchmesser;
@@ -22,10 +32,10 @@ public class ZylindrischTank {
     // Konstruktor
     public ZylindrischTank(String name, int hoehe, int durchmesser, int maxTemperatur, int energie) {
         this.name = name;
-        this.hoehe = hoehe;
-        this.durchmesser = durchmesser;
-        this.maxTemperatur = maxTemperatur;
-        this.energie = energie;
+        setHoehe(hoehe);
+        setDurchmesser(durchmesser);
+        setMaxTemperatur(maxTemperatur);
+        setEnergie(energie);
     }
 
     // Getter und Setter
@@ -43,7 +53,11 @@ public class ZylindrischTank {
     }
 
     public void setHoehe(int hoehe) {
-        this.hoehe = hoehe;
+        try {
+            this.hoehe = checkNull(hoehe);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fehler bei der Höhe: " + e.getMessage());
+        }
     }
 
     public int getDurchmesser() {
@@ -51,7 +65,11 @@ public class ZylindrischTank {
     }
 
     public void setDurchmesser(int durchmesser) {
-        this.durchmesser = durchmesser;
+        try {
+            this.durchmesser = checkNull(durchmesser);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fehler beim Durchmesser: " + e.getMessage());
+        }
     }
 
     public int getMaxTemperatur() {
@@ -59,7 +77,12 @@ public class ZylindrischTank {
     }
 
     public void setMaxTemperatur(int maxTemperatur) {
-        this.maxTemperatur = maxTemperatur;
+        try {
+            checkmaxTemperatur(maxTemperatur);
+            this.maxTemperatur = maxTemperatur;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fehler bei der Maximaltemperatur: " + e.getMessage());
+        }
     }
 
     public int getEnergie() {
@@ -67,22 +90,61 @@ public class ZylindrischTank {
     }
 
     public void setEnergie(int energie) {
-        this.energie = energie;
+        try {
+            this.energie = checkNull(energie);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Fehler bei der Energie: " + e.getMessage());
+        }
     }
+
+    // Hilfsmethoden
+
+    private void checkmaxTemperatur(int maxTemperatur) {
+        if (maxTemperatur <= 30) {
+            throw new IllegalArgumentException("Die Temperatur muss über 30 Grad sein.");
+        }
+    }
+
+    private int checkNull(int value) {
+        if (value <= 0) {
+            throw new IllegalArgumentException("Der Wert muss größer als 0 sein.");
+        }
+        return value;
+    }
+
+    // Berechnungsmethoden
+
+    public double berechneVolumen() {
+        return Math.PI * Math.pow(durchmesser / 2.0, 2) * hoehe / 1_000_000.0; // Volumen in Litern
+    }
+
+    public double berechneGespeicherteEnergie() {
+        double volumen = berechneVolumen();
+        return volumen * 4.18 * (maxTemperatur - 23) / 3600.0; // Energie in kWh
+    }
+
+    public double berechneHeizTage() {
+        return berechneGespeicherteEnergie() / energie;
+    }
+
+    // toString-Methode
 
     @Override
     public String toString() {
-        double volumen = Math.PI * Math.pow(durchmesser / 2.0, 2) * hoehe / 1_000_000.0; // Umrechnung von mm³ nach Litern
-        double gespeicherteEnergie = volumen * 4.18 * maxTemperatur / 1_000; // Beispielhafte Berechnung
-        double tage = gespeicherteEnergie / energie;
-
-        return String.format("Zylindrischer Tank:\n" +
+        return String.format(
+                "Zylindrischer Tank:\n" +
                         "Name: %s\n" +
-                        "Höhe: %d mm\n" +
-                        "Durchmesser: %d mm\n" +
                         "Fassungsvermögen: %.2f Liter\n" +
+                        "Maximale Temperatur: %d Grad Celsius\n" +
                         "Gespeicherte Energie: %.2f kWh\n" +
-                        "Tage, die beheizt werden können: %.2f\n",
-                name, hoehe, durchmesser, volumen, gespeicherteEnergie,tage);
-    }
+                        "Benötigte Energie pro Tag: %d kWh\n" +
+                        "Tage, die geheizt werden können: %.2f Tage",
+                name,
+                berechneVolumen(),
+                maxTemperatur,
+                berechneGespeicherteEnergie(),
+                energie,
+                berechneHeizTage()
+                );
+}
 }
