@@ -1,0 +1,83 @@
+@startuml
+class ch.iet_gibb.heatcalculator.model.LiterTank {
+# String name
+# int volumenLiter
+# int maxTemperatur
+# int energie
++ String getName()
++ void setName(String)
++ int getVolumenLiter()
++ void setVolumenLiter(int)
++ int getMaxTemperatur()
++ void setMaxTemperatur(int)
++ int getEnergie()
++ void setEnergie(int)
+- int checkNull(int)
+- void checkmaxTemperatur(int)
++ double berechneGespeicherteEnergie()
++ double berechneHeizTage()
++ String toString()
+}
+
+
+class ch.iet_gibb.heatcalculator.model.QuadratischTank {
+# String name
+# int hoehe
+# int breite
+# int laenge
+# int maxTemperatur
+# int energie
++ String getName()
++ void setName(String)
++ int getHoehe()
++ void setHoehe(int)
++ int getBreite()
++ void setBreite(int)
++ int getLaenge()
++ void setLaenge(int)
++ int getMaxTemperatur()
++ void setMaxTemperatur(int)
++ int getEnergie()
++ void setEnergie(int)
+- void checkmaxTemperatur(int)
+- int checkNull(int)
++ double berechneVolumen()
++ double berechneGespeicherteEnergie()
++ double berechneHeizTage()
++ String toString()
+}
+
+
+class ch.iet_gibb.heatcalculator.model.SuperTank {
+}
+class ch.iet_gibb.heatcalculator.application.HeatCalculator {
++ {static} void main(String[])
++ {static} void testSetGetMethods()
+}
+
+class ch.iet_gibb.heatcalculator.model.ZylindrischTank {
+# String name
+# int hoehe
+# int durchmesser
+# int maxTemperatur
+# int energie
++ String getName()
++ void setName(String)
++ int getHoehe()
++ void setHoehe(int)
++ int getDurchmesser()
++ void setDurchmesser(int)
++ int getMaxTemperatur()
++ void setMaxTemperatur(int)
++ int getEnergie()
++ void setEnergie(int)
+- void checkmaxTemperatur(int)
+- int checkNull(int)
++ double berechneVolumen()
++ double berechneGespeicherteEnergie()
++ double berechneHeizTage()
++ String toString()
+}
+
+
+@enduml
