@@ -1,30 +1,35 @@
-package ch.iet_gibb.heatcalculator.model;
+package ch.iet_gibb.heatcalculatorfx.model;
 
 /**
- * Repräsentiert einen zylindrischen Tank, der von der Superklasse Supertank erbt.
- * Diese Klasse erweitert die Superklasse um spezifische Eigenschaften eines zylindrischen Tanks.
+ * Repräsentiert einen quadratischen Tank, der von der Superklasse Supertank erbt.
+ * Diese Klasse erweitert die Superklasse um spezifische Eigenschaften eines quadratischen Tanks.
  */
-public class ZylindrischTank extends SuperTank {
+public class QuadratischTank extends SuperTank {
 
     /** Die Höhe des Tanks in Millimetern. */
     private int hoehe;
 
-    /** Der Durchmesser des Tanks in Millimetern. */
-    private int durchmesser;
+    /** Die Breite des Tanks in Millimetern. */
+    private int breite;
+
+    /** Die Länge des Tanks in Millimetern. */
+    private int laenge;
 
     /**
-     * Konstruktor zur Initialisierung eines zylindrischen Tanks.
+     * Konstruktor zur Initialisierung eines quadratischen Tanks.
      *
      * @param name Der Name des Tanks.
      * @param hoehe Die Höhe des Tanks in Millimetern.
-     * @param durchmesser Der Durchmesser des Tanks in Millimetern.
+     * @param breite Die Breite des Tanks in Millimetern.
+     * @param laenge Die Länge des Tanks in Millimetern.
      * @param maxTemperatur Die maximale Temperatur des Wassers im Tank in Grad Celsius.
      * @param energie Die benötigte Energie pro Tag, um den Tank zu heizen, in kWh.
      */
-    public ZylindrischTank(String name, int hoehe, int durchmesser, int maxTemperatur, int energie) {
+    public QuadratischTank(String name, int hoehe, int breite, int laenge, int maxTemperatur, int energie) {
         super(name, maxTemperatur, energie);
         setHoehe(hoehe);
-        setDurchmesser(durchmesser);
+        setBreite(breite);
+        setLaenge(laenge);
     }
 
     public int getHoehe() {
@@ -38,26 +43,37 @@ public class ZylindrischTank extends SuperTank {
         this.hoehe = hoehe;
     }
 
-    public int getDurchmesser() {
-        return durchmesser;
+    public int getBreite() {
+        return breite;
     }
 
-    public void setDurchmesser(int durchmesser) {
-        if (durchmesser <= 0) {
-            throw new IllegalArgumentException("Der Durchmesser muss größer als 0 sein.");
+    public void setBreite(int breite) {
+        if (breite <= 0) {
+            throw new IllegalArgumentException("Die Breite muss größer als 0 sein.");
         }
-        this.durchmesser = durchmesser;
+        this.breite = breite;
+    }
+
+    public int getLaenge() {
+        return laenge;
+    }
+
+    public void setLaenge(int laenge) {
+        if (laenge <= 0) {
+            throw new IllegalArgumentException("Die Länge muss größer als 0 sein.");
+        }
+        this.laenge = laenge;
     }
 
     @Override
     public double berechneVolumen() {
-        return Math.PI * Math.pow(durchmesser / 2.0, 2) * hoehe / 1_000_000.0; // Volumen in Litern
+        return (hoehe * breite * laenge) / 1_000_000.0; // Volumen in Litern
     }
 
     @Override
     public String toString() {
         return String.format(
-                "Zylindrischer Tank:\n" +
+                "Quadratischer Tank:\n" +
                         "Name: %s\n" +
                         "Fassungsvermögen: %.2f Liter\n" +
                         "Maximale Temperatur: %d Grad Celsius\n" +

@@ -1,4 +1,4 @@
-package ch.iet_gibb.heatcalculator.model;
+package ch.iet_gibb.heatcalculatorfx.model;
 
 /**
  * Repräsentiert einen Tank, dessen Fassungsvermögen in Litern angegeben ist.
