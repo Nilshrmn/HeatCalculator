@@ -3,6 +3,16 @@ package ch.iet_gibb.heatcalculatorfx.model;
 /**
  * Repräsentiert einen quadratischen Tank, der von der Superklasse Supertank erbt.
  * Diese Klasse erweitert die Superklasse um spezifische Eigenschaften eines quadratischen Tanks.
+ *
+ * <p>Der QuadratischTank ist eine spezielle Form eines Tanks, der die Höhe, Breite und Länge
+ * als Dimensionen verwendet, um das Volumen zu berechnen und die damit verbundene
+ * Energieverwaltung durchzuführen.</p>
+ *
+ * @see SuperTank
+ *
+ * @author Nils Hermann
+ * @version 1.0.0
+ * @since 30.08.2024
  */
 public class QuadratischTank extends SuperTank {
 
@@ -32,10 +42,19 @@ public class QuadratischTank extends SuperTank {
         setLaenge(laenge);
     }
 
+    /**
+     * @return Die Höhe des Tanks in Millimetern.
+     */
     public int getHoehe() {
         return hoehe;
     }
 
+    /**
+     * Setzt die Höhe des Tanks in Millimetern.
+     *
+     * @param hoehe Die Höhe des Tanks.
+     * @throws IllegalArgumentException Wenn die Höhe kleiner oder gleich 0 ist.
+     */
     public void setHoehe(int hoehe) {
         if (hoehe <= 0) {
             throw new IllegalArgumentException("Die Höhe muss größer als 0 sein.");
@@ -43,10 +62,19 @@ public class QuadratischTank extends SuperTank {
         this.hoehe = hoehe;
     }
 
+    /**
+     * @return Die Breite des Tanks in Millimetern.
+     */
     public int getBreite() {
         return breite;
     }
 
+    /**
+     * Setzt die Breite des Tanks in Millimetern.
+     *
+     * @param breite Die Breite des Tanks.
+     * @throws IllegalArgumentException Wenn die Breite kleiner oder gleich 0 ist.
+     */
     public void setBreite(int breite) {
         if (breite <= 0) {
             throw new IllegalArgumentException("Die Breite muss größer als 0 sein.");
@@ -54,10 +82,19 @@ public class QuadratischTank extends SuperTank {
         this.breite = breite;
     }
 
+    /**
+     * @return Die Länge des Tanks in Millimetern.
+     */
     public int getLaenge() {
         return laenge;
     }
 
+    /**
+     * Setzt die Länge des Tanks in Millimetern.
+     *
+     * @param laenge Die Länge des Tanks.
+     * @throws IllegalArgumentException Wenn die Länge kleiner oder gleich 0 ist.
+     */
     public void setLaenge(int laenge) {
         if (laenge <= 0) {
             throw new IllegalArgumentException("Die Länge muss größer als 0 sein.");
@@ -65,11 +102,22 @@ public class QuadratischTank extends SuperTank {
         this.laenge = laenge;
     }
 
+    /**
+     * Berechnet das Volumen des quadratischen Tanks.
+     *
+     * @return Das Volumen des Tanks in Litern.
+     */
     @Override
     public double berechneVolumen() {
         return (hoehe * breite * laenge) / 1_000_000.0; // Volumen in Litern
     }
 
+    /**
+     * Gibt eine textuelle Beschreibung des quadratischen Tanks zurück, einschließlich
+     * Name, Volumen, maximaler Temperatur, gespeicherter Energie und Heizdauer.
+     *
+     * @return Eine formatierte Zeichenkette mit den Informationen des quadratischen Tanks.
+     */
     @Override
     public String toString() {
         return String.format(

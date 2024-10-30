@@ -2,6 +2,14 @@ package ch.iet_gibb.heatcalculatorfx.property;
 
 /**
  * Repräsentiert eine Eigenschaft mit einem Schlüssel-Wert-Paar.
+ * <p>
+ * Die Klasse ermöglicht die Speicherung und Verwaltung von Eigenschaften,
+ * die aus einem Schlüssel und einem entsprechenden Wert bestehen.
+ * </p>
+ *
+ * @author Nils Hermann
+ * @version 1.0
+ * @date 30.10.2024
  */
 public class Property {
     private String key;

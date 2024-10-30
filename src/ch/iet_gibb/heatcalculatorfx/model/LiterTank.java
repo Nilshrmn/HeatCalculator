@@ -2,11 +2,12 @@ package ch.iet_gibb.heatcalculatorfx.model;
 
 /**
  * Repräsentiert einen Tank, dessen Fassungsvermögen in Litern angegeben ist.
+ * <p>
  * Diese Klasse enthält Attribute zur Beschreibung des Tanks sowie Methoden zur Verwaltung seiner Eigenschaften.
- *
- * <p>Der LiterTank modelliert einen Behälter, der eine bestimmte Menge an Flüssigkeit in Litern aufnehmen kann.
+ * Der LiterTank modelliert einen Behälter, der eine bestimmte Menge an Flüssigkeit in Litern aufnehmen kann.
  * Die gespeicherte Energie wird anhand des Volumens und der maximalen Temperatur berechnet.
- * Diese Energie kann über eine bestimmte Anzahl von Tagen verteilt werden, abhängig von der Energieabgabe pro Tag.</p>
+ * Diese Energie kann über eine bestimmte Anzahl von Tagen verteilt werden, abhängig von der Energieabgabe pro Tag.
+ * </p>
  *
  * <h2>Berechnung:</h2>
  * <p>Die gespeicherte Energie wird mit folgender Formel berechnet:</p>
@@ -15,34 +16,41 @@ package ch.iet_gibb.heatcalculatorfx.model;
  * </pre>
  * <p>Hierbei ist 4.2 die spezifische Wärmekapazität von Wasser (kJ/kg°C), und die Division durch 1_000 erfolgt,
  * um das Ergebnis in Kilowattstunden (kWh) umzurechnen.</p>
- *
  * <p>Die Heizdauer wird dann durch die Division der gespeicherten Energie durch die tägliche Energieabgabe berechnet.</p>
  *
- * @author Nils Herrmann
+ * @author Nils Hermann
  * @version 1.0.0
  * @since 30.08.2024
  */
 public class LiterTank {
 
-    /** Der Name des Tanks. */
+    /**
+     * Der Name des Tanks.
+     */
     protected String name;
 
-    /** Das Fassungsvermögen des Tanks in Litern. */
+    /**
+     * Das Fassungsvermögen des Tanks in Litern.
+     */
     protected int volumenLiter;
 
-    /** Die maximale Temperatur des Wassers im Tank in Grad Celsius. */
+    /**
+     * Die maximale Temperatur des Wassers im Tank in Grad Celsius.
+     */
     protected int maxTemperatur;
 
-    /** Die Energieabgabe pro Tag in Kilowattstunden (kWh). */
+    /**
+     * Die Energieabgabe pro Tag in Kilowattstunden (kWh).
+     */
     protected int energie;
 
     /**
      * Konstruktor zur Initialisierung eines Liter-Tanks.
      *
-     * @param name Der Name des Tanks.
-     * @param volumenLiter Das Fassungsvermögen des Tanks in Litern.
+     * @param name          Der Name des Tanks.
+     * @param volumenLiter  Das Fassungsvermögen des Tanks in Litern.
      * @param maxTemperatur Die maximale Temperatur des Wassers im Tank in Grad Celsius.
-     * @param energie Die Energieabgabe pro Tag in kWh.
+     * @param energie       Die Energieabgabe pro Tag in kWh.
      */
     public LiterTank(String name, int volumenLiter, int maxTemperatur, int energie) {
         this.name = name;
@@ -168,7 +176,7 @@ public class LiterTank {
      * @return Die gespeicherte Energie in kWh.
      */
     public double berechneGespeicherteEnergie() {
-        return volumenLiter * maxTemperatur * 1.16;
+        return volumenLiter * maxTemperatur * 1.16; // Umrechnung in kWh
     }
 
     /**

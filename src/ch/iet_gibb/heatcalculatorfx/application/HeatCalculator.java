@@ -11,8 +11,25 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Die Hauptanwendungsklasse für den Heat Calculator.
+ * <p>
+ * Diese Klasse erweitert die JavaFX-Anwendung und verwaltet den Startprozess
+ * der Benutzeroberfläche sowie die Interaktion zwischen den verschiedenen Komponenten
+ * des Heat Calculators, einschließlich der Modelle, der Ansicht und des Controllers.
+ * </p>
+ *
+ * @author Nils Hermann
+ * @version 4.1
+ * @date 30.10.2024
+ */
 public class HeatCalculator extends Application {
 
+    /**
+     * Die Startmethode, die die Benutzeroberfläche initialisiert.
+     *
+     * @param primaryStage Die Hauptbühne für die Anwendung.
+     */
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Heat Calculator");
@@ -20,6 +37,7 @@ public class HeatCalculator extends Application {
         // Erstelle verschiedene Tank-Modelle
         List<SuperTank> tanks = new ArrayList<>();
         tanks.add(new QuadratischTank("Quadratischer Tank", 1000, 800, 600, 65, 15));
+        // Hier könnte man weitere Tank-Modelle hinzufügen, z.B. LiterTank oder andere.
 
         // Initialisiere den Controller mit der Tank-Liste
         TankController controller = new TankController(tanks);
@@ -32,6 +50,11 @@ public class HeatCalculator extends Application {
         controller.startView();
     }
 
+    /**
+     * Der Einstiegspunkt für die JavaFX-Anwendung.
+     *
+     * @param args Die Argumente, die beim Starten der Anwendung übergeben werden.
+     */
     public static void main(String[] args) {
         launch(args);
     }

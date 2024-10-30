@@ -19,6 +19,14 @@ import javafx.stage.Stage;
 /**
  * Die TankView Klasse stellt die Ansicht für den aktuellen Tank dar.
  * Sie ist für das Anzeigen der Tankinformationen und das Navigieren durch Tanks verantwortlich.
+ * <p>
+ * Die Klasse verwendet JavaFX-Layout-Container und -Steuerelemente, um die
+ * Informationen des Tanks visuell darzustellen.
+ * </p>
+ *
+ * @author Nils Hermann
+ * @version 1.0
+ * @date 30.10.2024
  */
 public class TankView {
     protected Stage stage;
@@ -27,7 +35,7 @@ public class TankView {
     /**
      * Konstruktor zur Initialisierung der TankView mit dem Stage-Objekt und dem zugehörigen Controller.
      *
-     * @param stage Der Haupt-Stage des JavaFX-Anwendung.
+     * @param stage Der Haupt-Stage der JavaFX-Anwendung.
      * @param controller Der Controller, der die Steuerung der Ansicht übernimmt.
      */
     public TankView(Stage stage, TankController controller) {

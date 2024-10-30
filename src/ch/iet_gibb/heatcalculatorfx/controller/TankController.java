@@ -8,12 +8,24 @@ import java.util.List;
 
 /**
  * Der TankController steuert die Anzeige und Verwaltung von Tanks.
+ * <p>
  * Er ist verantwortlich für das Wechseln der Tanks und das Aktualisieren der Ansicht.
+ * Der Controller kommuniziert zwischen der Modell- und der Ansichtsebene der Anwendung.
+ * </p>
+ *
+ * @author Nils Hermann
+ * @version 4.1
+ * @date 30.10.2024
  */
 public class TankController implements EventHandler<ActionEvent> {
 
+    /** Die Liste der zu verwaltenden Tanks. */
     protected List<SuperTank> tanks;
+
+    /** Die Ansicht, die mit dem Controller verbunden ist. */
     protected TankView view;
+
+    /** Der Index des aktuell angezeigten Tanks. */
     protected int currentTankIndex = 0;
 
     /**
@@ -36,13 +48,17 @@ public class TankController implements EventHandler<ActionEvent> {
 
     /**
      * Startet die Ansicht und zeigt den ersten Tank an.
+     * Diese Methode wird in der Regel beim Start der Anwendung aufgerufen.
      */
     public void startView() {
         view.startView(tanks.get(currentTankIndex));
     }
 
     /**
-     * Zeigt den nächsten Tank in der Liste an. Wenn das Ende der Liste erreicht ist, beginnt die Anzeige von vorn.
+     * Zeigt den nächsten Tank in der Liste an.
+     * <p>
+     * Wenn das Ende der Liste erreicht ist, beginnt die Anzeige von vorn.
+     * </p>
      */
     public void showNextTank() {
         if (currentTankIndex < tanks.size() - 1) {
